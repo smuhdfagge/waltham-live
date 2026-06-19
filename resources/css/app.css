@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@layer components {
+    /* Fade-in animation */
+    .fade-in {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Slide-in from left */
+    .slide-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .slide-left.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Slide-in from right */
+    .slide-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .slide-right.visible {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    /* Service card hover */
+    .service-card {
+        @apply bg-white rounded-lg shadow-md p-6 border-l-4 border-primary transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-accent;
+    }
+
+    /* Section title */
+    .section-title {
+        @apply text-3xl md:text-4xl font-bold text-primary mb-2;
+    }
+    .section-subtitle {
+        @apply text-accent font-semibold text-lg mb-6;
+    }
+    .section-divider {
+        @apply w-20 h-1 bg-accent mb-8 rounded;
+    }
+
+    /* Hero gradient overlay */
+    .hero-gradient {
+        background: linear-gradient(135deg, #1b348c 0%, #0b153c 60%, #f37b0a 100%);
+    }
+
+    /* Glass card */
+    .glass-card {
+        @apply bg-white/90 backdrop-blur-sm rounded-xl shadow-lg p-6;
+    }
+
+    /* CTA button */
+    .btn-primary {
+        @apply inline-flex items-center px-6 py-3 bg-accent text-white font-semibold rounded-lg shadow-md hover:bg-accent-600 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+    }
+    .btn-outline {
+        @apply inline-flex items-center px-6 py-3 border-2 border-white text-white font-semibold rounded-lg hover:bg-white hover:text-primary transition-all duration-300;
+    }
+}
